@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card-container {
+            width: 90%;
+            max-width: 450px;
+            height: 520px;
+            perspective: 1000px;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        /* Khi có class "open", thư lật 180 độ */
+        .card.open {
+            transform: rotateY(180deg);
+        }
+
+        /* Các mặt của bức thư */
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .card-front {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            color: #333;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .card-front h1 {
+            font-size: 2.2rem;
+            color: #d11a5b;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .click-hint {
+            font-size: 0.9rem;
+            color: #777;
+            position: absolute;
+            bottom: 30px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .card-back {
+            background: #fff;
+            color: #444;
+            transform: rotateY(180deg);
+            justify-content: flex-start;
+            overflow-y: auto;
+        }
+
+        .card-back::-webkit-scrollbar {
+            width: 6px;
+        }
+        .card-back::-webkit-scrollbar-thumb {
+            background: #e73c7e;
+            border-radius: 10px;
+        }
+
+        .letter-content {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            text-align: justify;
+            white-space: pre-line;
+            color: #4a4a4a;
+        }
+
+        .letter-footer {
+            margin-top: 25px;
+            text-align: right;
+            width: 100%;
+            font-style: italic;
+        }
+
+        .letter-footer strong {
+            color: #e73c7e;
+            font-size: 1.2rem;
+        }
+
+        .btn-back {
+            margin-top: 15px;
+            background: #e73c7e;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            align-self: center;
+        }
+        .btn-back:hover {
+            background: #d11a5b;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        .audio-player {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop class="audio-player">
+        <source src="lovemenot.mp3" type="audio/mpeg">
+        Trình duyệt của bạn không hỗ trợ phát âm thanh.
+    </audio>
+
+    <div class="card-container">
+        <div class="card" id="letterCard" onclick="flipCard()">
+            
+            <div class="card-face card-front">
+                <h1>Giggity yap yap</h1>
+                <p class="click-hint">Chạm vào bức thư để mở • ♫</p>
+            </div>
+
+            <div class="card-face card-back" onclick="event.stopPropagation();">
+                <div class="letter-content">
+Hey..Giờ là tháng 6, ngoài pride month ra thì còn là tháng Mental health nên nghĩ em phải chia sẻ với anh điều gì đó để mối quan hệ ta có thể hiểu nhau phần nào hơn. 
+
+Em luôn cảm thấy thật khó khăn khi nói mấy chuyện tâm tư như này, nhưng ngày hôm qua đến giờ em cảm thấy thật khó khăn trong lòng. Không phải vì mối quan hệ mình không hợp nhau, mà chỉ là những trằn trọc vẫn còn lắng trong em từ trước giờ, nên đừng lo lắng quá vì nó không phải do anh. Chỉ là em luôn đau đáu cảm giác sợ mất anh như nào, khi em không đủ giỏi như anh, cũng không giàu như những gì anh có. Mình có thể nói chuyện freaky, hay chuyện phiếm, em rất vui khi được nói chuyện với anh như vậy. Nhưng để nói về cuộc sống hay góc nhìn xa hơn, em thấy em vẫn cần phải phấn đấu nhiều, điều này đồng thời đẩy em đến những lo lắng. Bởi vì có lẽ em cần nhiều thời gian để học hơn anh, cũng như đến lúc có công việc. Nếu giả sử anh bước được 2-3 bước rồi, có lẽ mới được 1. 
+
+Nhìn xa vậy em cũng không dám hứa hẹn được gì với anh, nhưng cảm giác tủi thân khi thua kém vậy, nó vừa là gai trong lòng cũng vừa là động lực của em. Em chỉ hy vọng rằng đến một bước tiến quan trọng nào đó trong cuộc sống, sẽ có anh ở đó để em biết em đang đi hướng nào, không như những mối quan hệ trước đã làm với em. Và em yêu anh, đủ để đưa sự hiện diện của anh vào quỹ đạo cuộc sống.
+
+Cảm ơn anh vì đã đọc, và yêu anh rất nhiều.
+                </div>
+                <div class="letter-footer">
+                    <strong>Cá</strong><br>
+                    <span>aka. Hexter</span>
+                </div>
+                <button class="btn-back" onclick="flipBack(event)">Đóng lại</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function flipCard() {
+            const card = document.getElementById('letterCard');
+            const audio = document.getElementById('bgMusic');
+            
+            if(!card.classList.contains('open')) {
+                card.classList.add('open');
+                
+                audio.volume = 0.5;
+                
+                audio.play().catch(function(error) {
+                    console.log("Trình duyệt yêu cầu tương tác mạnh hơn để phát nhạc: ", error);
+                });
+            }
+        }
+
+
+        function flipBack(event) {
+            event.stopPropagation(); 
+            const card = document.getElementById('letterCard');
+            card.classList.remove('open');
+        }
+    </script>
+</body>
+</html>
